@@ -407,6 +407,9 @@
       }
       // 1. Insert Banner
       const isDemo = isDemoMode();
+      if (!isDemo) {
+        return;
+      }
       const currentUrl = getRawScriptUrl() || '';
 
       const banner = document.createElement('div');
