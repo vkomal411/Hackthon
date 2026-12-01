@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organizer Admin — HackNova 2026</title>
+  <meta name="theme-color" content="#0F0F1A">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>HackNova <span class="brand-accent">Admin</span></span>
+      </a>
+      <nav aria-label="Admin navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Registration Page</a></li>
+          <li><button type="button" id="logout-btn" class="btn-link" hidden>Log Out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main">
+    <!-- Sign-In View -->
+    <section id="login-view" class="section" aria-labelledby="login-heading">
+      <div class="container admin-login-container">
+        <div class="section-header">
+          <h1 id="login-heading">Organizer Sign In</h1>
+          <p class="section-lead">Sign in with your organizer credentials configured in Google Apps Script.</p>
+        </div>
+
+        <form id="login-form" class="reg-form">
+          <div id="login-error" class="alert-error" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="admin-user">Username or Email</label>
+            <input
+              type="text"
+              id="admin-user"
+              name="username"
+              required
+              autocomplete="username"
+              spellcheck="false"
+              autocapitalize="none"
+              autocorrect="off"
+              placeholder="admin@hacknova.example.com"
+            >
+          </div>
+
+          <div class="field">
+            <label for="admin-password">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="admin-password"
+                name="password"
+                required
+                autocomplete="current-password"
+                enterkeyhint="done"
+                placeholder="Enter password"
+              >
+              <button
+                type="button"
+                id="toggle-password"
+                class="btn-toggle-pw"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-btn" class="btn btn-primary btn-submit">
+            Sign In
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" class="section" aria-labelledby="dashboard-heading" hidden>
+      <div class="container">
+        <div class="dashboard-top">
+          <div>
+            <h1 id="dashboard-heading">Registrations</h1>
+            <p class="section-lead" id="dashboard-summary">Loading registrations…</p>
+          </div>
+          <div class="dashboard-actions">
+            <button type="button" id="refresh-btn" class="btn btn-outline">Refresh</button>
+            <button type="button" id="export-btn" class="btn btn-primary">Export CSV</button>
+          </div>
+        </div>
+
+        <ul class="stats-grid" aria-label="Registration summary">
+          <li class="stat-card">
+            <span class="meta-label">Teams / Entries</span>
+            <strong id="stat-teams">0</strong>
+          </li>
+          <li class="stat-card">
+            <span class="meta-label">Total Participants</span>
+            <strong id="stat-participants">0</strong>
+          </li>
+          <li class="stat-card">
+            <span class="meta-label">Top Track</span>
+            <strong id="stat-track">—</strong>
+          </li>
+          <li class="stat-card">
+            <span class="meta-label">Most Common Level</span>
+            <strong id="stat-level">—</strong>
+          </li>
+        </ul>
+
+        <div class="table-toolbar">
+          <div class="field search-field">
+            <label for="search-input" class="visually-hidden">Filter registrations</label>
+            <input
+              type="search"
+              id="search-input"
+              enterkeyhint="search"
+              placeholder="Filter by name, team, email, college, or track…"
+            >
+          </div>
+          <p id="row-count" class="row-count" aria-live="polite"></p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="registrations-caption" class="table-wrapper">
+          <table class="reg-table">
+            <caption id="registrations-caption" class="visually-hidden">Hackathon registrations</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Team</th>
+                <th scope="col">Size</th>
+                <th scope="col">Email</th>
+                <th scope="col">Phone</th>
+                <th scope="col">College</th>
+                <th scope="col">Level</th>
+                <th scope="col">Track</th>
+                <th scope="col">Diet</th>
+                <th scope="col">Registered</th>
+              </tr>
+            </thead>
+            <tbody id="registrations-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js" defer></script>
+  <script src="backend.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

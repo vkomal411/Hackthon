@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO: Update title and description with your hackathon name -->
+  <title>HackNova 2026 — Participant Portal &amp; Registration</title>
+  <meta name="description" content="Create an account, log in, and register your team for HackNova 2026.">
+  <meta name="theme-color" content="#0F0F1A">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <!-- TODO: Replace with your hackathon / community name -->
+        <span>HackNova <span class="brand-accent">2026</span></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li class="hide-sm"><a href="#about">Event</a></li>
+          <li class="hide-sm"><a href="#timeline">Timeline</a></li>
+          <li class="hide-sm"><a href="#faq">FAQ</a></li>
+          <li class="hide-sm"><a href="#about-us">About Us</a></li>
+          <li data-auth-state="guest"><button type="button" class="btn-link" data-auth-jump="login">Log In</button></li>
+          <li data-auth-state="guest"><a class="nav-cta" href="#portal" data-auth-jump="signup">Sign Up</a></li>
+          <li data-auth-state="user" hidden><a class="nav-cta" href="#portal">My Registration</a></li>
+          <li data-auth-state="user" hidden><button type="button" id="nav-logout-btn" class="btn-link">Log Out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <!-- TODO: Update title, tagline, and event metadata -->
+        <h1>HackNova 2026</h1>
+        <p class="hero-tagline">
+          A 24-hour community hackathon. Create an account, log in, and register a team of 1–5 to ship a working prototype.
+        </p>
+
+        <ul class="hero-meta" aria-label="Event details">
+          <li>
+            <span class="meta-label">Dates</span>
+            <strong>Dec 19–20, 2026 (24 hrs)</strong>
+          </li>
+          <li>
+            <span class="meta-label">Venue</span>
+            <strong>In-Person · Main Auditorium</strong>
+          </li>
+          <li>
+            <span class="meta-label">Register By</span>
+            <strong>Dec 15, 2026 · 11:59 PM IST</strong>
+          </li>
+        </ul>
+
+        <div class="hero-actions" data-auth-state="guest">
+          <a class="btn btn-primary" href="#portal" data-auth-jump="signup">Create Account &amp; Register</a>
+          <a class="btn btn-outline" href="#portal" data-auth-jump="login">Participant Login</a>
+        </div>
+        <div class="hero-actions" data-auth-state="user" hidden>
+          <a class="btn btn-primary" href="#portal">Open My Registration</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="about-heading">About the Event</h2>
+          <p class="section-lead">
+            24 hours to build and demo a project. Open to students and developers at any skill level.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>What It Is</h3>
+            <p>
+              Teams of 1 to 5 build a project across Web, AI/ML, Mobile, or Open Innovation tracks with mentors on site.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Who Can Join</h3>
+            <p>
+              Students, developers, and designers. First-time hackers are welcome.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Prizes &amp; Perks</h3>
+            <!-- TODO: Update prizes and perks for your event -->
+            <p>
+              Prizes for top teams, certificates, Wi-Fi, workspace power, and meals during the event.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TIMELINE SECTION -->
+    <section id="timeline" class="section section-alt" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="timeline-heading">Timeline</h2>
+        </div>
+
+        <!-- TODO: Update dates and times (IST) to match your schedule -->
+        <ol class="timeline">
+          <li class="timeline-item">
+            <time datetime="2026-11-30">Nov 30, 2026</time>
+            <h3>Registrations Open</h3>
+            <p>Create your account and register solo or with a team of 1–5.</p>
+          </li>
+          <li class="timeline-item">
+            <time datetime="2026-12-15T23:59+05:30">Dec 15, 2026 · 11:59 PM IST</time>
+            <h3>Registration Closes</h3>
+            <p>Final cutoff to submit or edit team registrations.</p>
+          </li>
+          <li class="timeline-item">
+            <time datetime="2026-12-19T09:00+05:30">Dec 19, 2026 · 9:00 AM IST</time>
+            <h3>Kickoff</h3>
+            <p>Check-in, briefing, and 24 hours of building.</p>
+          </li>
+          <li class="timeline-item">
+            <time datetime="2026-12-20T09:00+05:30">Dec 20, 2026 · 9:00 AM IST</time>
+            <h3>Demos &amp; Awards</h3>
+            <p>Code freeze, project demos, and results.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. PARTICIPANT LOGIN & REGISTRATION PORTAL -->
+    <section id="portal" class="section" aria-labelledby="portal-heading">
+      <div class="container form-container">
+        <div class="section-header">
+          <h2 id="portal-heading">Participant Portal</h2>
+          <p class="section-lead" id="portal-lead">
+            Create an account to register your team, or log in to view and update your registration.
+          </p>
+        </div>
+
+        <!-- Logged-Out: Tabbed Sign Up / Log In -->
+        <div id="auth-shell" class="auth-shell">
+          <div class="tablist" role="tablist" aria-label="Participant account">
+            <button type="button" role="tab" id="tab-signup" aria-selected="true" tabindex="0">
+              Create Account
+            </button>
+            <button type="button" role="tab" id="tab-login" aria-selected="false" tabindex="-1">
+              Log In
+            </button>
+          </div>
+
+          <!-- Sign Up Panel -->
+          <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup">
+            <form id="signup-form" class="reg-form">
+              <div id="signup-error" class="alert-error" role="alert" hidden></div>
+
+              <!-- Honeypot field -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="signup-website">Website</label>
+                <input type="text" id="signup-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label for="signup-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="signup-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="Aarav Sharma"
+                  data-error="signup-name-error"
+                >
+                <div id="signup-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your full name.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="signup-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                <span id="signup-email-hint" class="hint">Format: you@example.com — used to log in</span>
+                <input
+                  type="email"
+                  id="signup-email"
+                  name="email"
+                  required
+                  autocomplete="username"
+                  spellcheck="false"
+                  placeholder="you@example.com"
+                  aria-describedby="signup-email-hint"
+                  data-error="signup-email-error"
+                >
+                <div id="signup-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a valid email address like you@example.com.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="signup-password">Password <span class="req" aria-hidden="true">*</span></label>
+                <span id="signup-pw-hint" class="hint">At least 8 characters</span>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="signup-password"
+                    name="password"
+                    required
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    enterkeyhint="done"
+                    placeholder="Create a password"
+                    aria-describedby="signup-pw-hint"
+                    data-error="signup-pw-error"
+                  >
+                  <button
+                    type="button"
+                    class="btn-toggle-pw"
+                    data-toggle-pw="signup-password"
+                    aria-pressed="false"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div id="signup-pw-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Password must be at least 8 characters.
+                </div>
+              </div>
+
+              <button type="submit" id="signup-btn" class="btn btn-primary btn-submit">
+                Create Account
+              </button>
+            </form>
+          </div>
+
+          <!-- Log In Panel -->
+          <div id="panel-login" role="tabpanel" aria-labelledby="tab-login" hidden>
+            <form id="login-form" class="reg-form">
+              <div id="login-error" class="alert-error" role="alert" hidden></div>
+
+              <div class="field">
+                <label for="login-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  required
+                  autocomplete="username"
+                  spellcheck="false"
+                  placeholder="you@example.com"
+                  data-error="login-email-error"
+                >
+                <div id="login-email-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter your email address.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="login-password">Password <span class="req" aria-hidden="true">*</span></label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                    enterkeyhint="done"
+                    placeholder="Enter your password"
+                    data-error="login-pw-error"
+                  >
+                  <button
+                    type="button"
+                    class="btn-toggle-pw"
+                    data-toggle-pw="login-password"
+                    aria-pressed="false"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div id="login-pw-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter your password.
+                </div>
+              </div>
+
+              <button type="submit" id="login-btn" class="btn btn-primary btn-submit">
+                Sign In
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Logged-In: Participant Dashboard & Event Registration -->
+        <div id="participant-dashboard" hidden>
+          <div class="account-banner">
+            <div class="account-info">
+              <strong id="user-display-name">Participant</strong>
+              <span id="user-display-email"></span>
+            </div>
+            <div class="account-actions">
+              <span id="reg-status-badge" class="status-pill status-pending">Not Registered</span>
+              <button type="button" id="portal-logout-btn" class="btn-link">Log Out</button>
+            </div>
+          </div>
+
+          <form id="registration-form" class="reg-form">
+            <div id="reg-closed-notice" class="alert-error" role="status" hidden>
+              Registration deadline has passed. Entries are locked.
+            </div>
+
+            <!-- Honeypot field -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="reg-website">Website</label>
+              <input type="text" id="reg-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="reg-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="reg-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  data-error="reg-name-error"
+                >
+                <div id="reg-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your full name.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-email">Account Email</label>
+                <span id="reg-email-hint" class="hint">Linked to your signed-in account</span>
+                <input
+                  type="email"
+                  id="reg-email"
+                  name="email"
+                  readonly
+                  aria-describedby="reg-email-hint"
+                >
+              </div>
+
+              <div class="field">
+                <label for="reg-phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                <span id="reg-phone-hint" class="hint">Include country code, e.g. +91 98765 43210</span>
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  name="phone"
+                  required
+                  autocomplete="tel"
+                  pattern="[+0-9\s\-()]{7,20}"
+                  placeholder="+91 98765 43210"
+                  aria-describedby="reg-phone-hint"
+                  data-error="reg-phone-error"
+                >
+                <div id="reg-phone-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a valid phone number (7–20 digits, with country code).
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-college">College / Organization <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="reg-college"
+                  name="college"
+                  required
+                  autocomplete="organization"
+                  placeholder="Institute of Technology"
+                  data-error="reg-college-error"
+                >
+                <div id="reg-college-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your college or organization.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-team">Team Name <span class="req" aria-hidden="true">*</span></label>
+                <span id="reg-team-hint" class="hint">Solo? Enter your own handle or "Solo"</span>
+                <input
+                  type="text"
+                  id="reg-team"
+                  name="team"
+                  required
+                  placeholder="ByteBuilders"
+                  aria-describedby="reg-team-hint"
+                  data-error="reg-team-error"
+                >
+                <div id="reg-team-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter a team name.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-size">Team Size <span class="req" aria-hidden="true">*</span></label>
+                <span id="reg-size-hint" class="hint">Between 1 and 5 participants</span>
+                <input
+                  type="number"
+                  id="reg-size"
+                  name="size"
+                  required
+                  min="1"
+                  max="5"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="3"
+                  aria-describedby="reg-size-hint"
+                  data-error="reg-size-error"
+                >
+                <div id="reg-size-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Team size must be a whole number from 1 to 5.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-level">Experience Level <span class="req" aria-hidden="true">*</span></label>
+                <select id="reg-level" name="level" required data-error="reg-level-error">
+                  <option value="">Select experience level</option>
+                  <option value="Beginner">Beginner (First hackathon)</option>
+                  <option value="Intermediate">Intermediate (1–3 hackathons)</option>
+                  <option value="Advanced">Advanced (4+ hackathons)</option>
+                </select>
+                <div id="reg-level-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please select your experience level.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reg-track">Preferred Track <span class="opt">(Optional)</span></label>
+                <select id="reg-track" name="track">
+                  <option value="">No preference / Decide later</option>
+                  <option value="Web">Web</option>
+                  <option value="AI-ML">AI / ML</option>
+                  <option value="Mobile">Mobile</option>
+                  <option value="Open Innovation">Open Innovation</option>
+                </select>
+              </div>
+
+              <!-- TODO: Remove this field if your hackathon is online-only -->
+              <div class="field field-full">
+                <label for="reg-diet">Dietary Preference <span class="opt">(Optional — for in-person meals)</span></label>
+                <select id="reg-diet" name="diet">
+                  <option value="">No preference / Not applicable</option>
+                  <option value="Veg">Vegetarian</option>
+                  <option value="Non-Veg">Non-Vegetarian</option>
+                  <option value="Vegan">Vegan</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-submit">
+              Complete Registration
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ SECTION -->
+    <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="section-header">
+          <h2 id="faq-heading">FAQ</h2>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary>Who can participate?</summary>
+            <div class="faq-body">
+              <p>Any student, developer, or designer. Beginners are welcome.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What is the team size?</summary>
+            <div class="faq-body">
+              <p>1 to 5 people. You can also register solo and team up at kickoff.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Can I edit my team details after registering?</summary>
+            <div class="faq-body">
+              <p>Yes. Log in to your account anytime before the registration deadline to update your team name, size, track, or other details.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Is there a registration fee?</summary>
+            <div class="faq-body">
+              <p>No, entry is free.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Can we build before the event?</summary>
+            <div class="faq-body">
+              <p>No. Write all project code and designs during the 24-hour window. Brainstorming and setting up your environment beforehand is fine.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What should we bring?</summary>
+            <div class="faq-body">
+              <p>Your laptop, charger, and a valid ID.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT US SECTION -->
+    <section id="about-us" class="section" aria-labelledby="about-us-heading">
+      <div class="container about-us-container">
+        <div class="section-header">
+          <h2 id="about-us-heading">About Us</h2>
+        </div>
+        <!-- TODO: Update with your technical community's name and description -->
+        <p class="about-us-text">
+          We're a volunteer-run technical community that organizes workshops, study sessions, and this annual hackathon. Everything is free for attendees and run by members who want more people building and shipping together.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>HackNova 2026</span>
+      </div>
+      <div class="footer-links">
+        <!-- TODO: Replace with your real contact email and social URLs -->
+        <a href="mailto:hello@hacknova.example.com">hello@hacknova.example.com</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a href="admin.html">Admin</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 HackNova Community</p>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js" defer></script>
+  <script src="backend.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
